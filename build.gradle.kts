@@ -114,7 +114,7 @@ migrationTesting {
         register("orm80") {
             sourceEnvironment.set("orm74")
             targetEnvironment.set("orm80")
-            databaseDependency.set("com.h2database:h2:2.5.252")
+            databaseDependency.set("com.h2database:h2:2.6.260")
         }
     }
 }
@@ -176,7 +176,7 @@ val prepareCoordinateMaven = tasks.register<Sync>("prepareCoordinateMaven") {
     into(layout.buildDirectory.dir("coordinate-tools/maven"))
 }
 afterEvaluate {
-    dependencies.add("conversionTestOrm80RuntimeOnly", "com.h2database:h2:2.5.252")
+    dependencies.add("conversionTestOrm80RuntimeOnly", "com.h2database:h2:2.6.260")
     val fixtureDirectory = layout.buildDirectory.dir("converted-build-fixtures/orm80")
     val executionDirectory = layout.buildDirectory.dir("build-tool-tests/orm80")
     val conversionSuite = sourceSets.getByName("conversionTestOrm80")
